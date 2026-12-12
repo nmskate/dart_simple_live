@@ -30,6 +30,18 @@ jobs:
           echo "keyPassword=123456" >> simple_live_app/android/key.properties
           echo "keyAlias=simplelive" >> simple_live_app/android/key.properties
 
+      - name: Pin auto_orientation_v2 for Gradle compatibility
+        run: |
+          python3 -c '
+          p = "simple_live_app/pubspec.yaml"
+          s = open(p).read()
+          if "dependency_overrides:" in s:
+              s = s.replace("dependency_overrides:", "dependency_overrides:\n  auto_orientation_v2: 2.3.8", 1)
+          else:
+              s += "\ndependency_overrides:\n  auto_orientation_v2: 2.3.8\n"
+          open(p, "w").write(s)
+          '
+
       - name: Restore packages
         run: |
           cd simple_live_app
