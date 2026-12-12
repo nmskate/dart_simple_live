@@ -30,15 +30,16 @@ jobs:
           echo "keyPassword=123456" >> simple_live_app/android/key.properties
           echo "keyAlias=simplelive" >> simple_live_app/android/key.properties
 
-      - name: Pin auto_orientation_v2 for Gradle compatibility
+      - name: Pin AGP-8 compatible plugins
         run: |
           python3 -c '
           p = "simple_live_app/pubspec.yaml"
           s = open(p).read()
+          pins = "  auto_orientation_v2: 2.3.8\n  dynamic_color: 1.8.1"
           if "dependency_overrides:" in s:
-              s = s.replace("dependency_overrides:", "dependency_overrides:\n  auto_orientation_v2: 2.3.8", 1)
+              s = s.replace("dependency_overrides:", "dependency_overrides:\n" + pins, 1)
           else:
-              s += "\ndependency_overrides:\n  auto_orientation_v2: 2.3.8\n"
+              s += "\ndependency_overrides:\n" + pins + "\n"
           open(p, "w").write(s)
           '
 
